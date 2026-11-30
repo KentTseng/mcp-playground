@@ -1,20 +1,18 @@
 def read_file(path):
-    file = open(path, "r", encoding="utf-8")
-    content = file.read()
-    file.close()
-    return content
+    with open(path, "r", encoding="utf-8") as file:
+        return file.read()
 
 
 def write_file(path, content):
-    file = open(path, "w", encoding="utf-8")
-    file.write(content)
-    file.close()
+    with open(path, "w", encoding="utf-8") as file:
+        file.write(content)
 
 
 def append_line(path, line):
-    file = open(path, "a", encoding="utf-8")
-    file.write(line + "\n")
+    with open(path, "a", encoding="utf-8") as file:
+        file.write(line + "\n")
 
 
 def count_lines(path):
-    return len(open(path, "r", encoding="utf-8").readlines())
+    with open(path, "r", encoding="utf-8") as file:
+        return len(file.readlines())
